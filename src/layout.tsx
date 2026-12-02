@@ -26,6 +26,7 @@ const NAV_LINKS = [
   { label: "papers", href: "/papers", icon: "\uf02d" },
   { label: "teach", href: "/teaching", icon: "\uf19d" },
   { label: "non-work", short: "nw", href: "/non-work", icon: "\uf1b0" },
+  { label: "bee", href: "https://bee.antsav.me", icon: "\uf188" },
 ];
 
 /* threader's round top-bar buttons, for the mobile toc / menu triggers */
@@ -80,7 +81,7 @@ function Navbar({ headings, path = "/" }: { headings?: Heading[]; path?: string 
   const pendingSlug = useRef<string | null>(null);
   return (
     <header className="@container flex w-full flex-col">
-      <div className="flex items-center gap-x-[1ch] px-[2ch] md:flex-wrap md:gap-x-[2ch] pt-[1.4lh] pb-[0.5lh]">
+      <div className="flex items-center gap-x-[1ch] px-[2ch] md:gap-x-[2ch] pt-[1.4lh] pb-[0.5lh]">
         <a
           href="/"
           className="flex min-h-[36px] min-w-0 items-center whitespace-nowrap text-primary"
@@ -88,7 +89,7 @@ function Navbar({ headings, path = "/" }: { headings?: Heading[]; path?: string 
           <span className="truncate font-heading font-bold text-[18px]">tony.savostianov</span>
         </a>
         {/* pinned where the header puts them, so they float over the page once scrolled */}
-        <div className="fixed top-[1.4lh] right-[4ch] z-40 flex shrink-0 gap-[8px] md:hidden">
+        <div className="fixed top-[1.4lh] right-[4ch] z-40 flex shrink-0 gap-[8px] @min-[94ch]:hidden">
           {toc.length > 0 && (
             <Drawer
               open={tocOpen}
@@ -103,7 +104,7 @@ function Navbar({ headings, path = "/" }: { headings?: Heading[]; path?: string 
             >
               <DrawerTrigger
                 render={
-                  <button aria-label="table of contents" className={roundButton}>
+                  <button aria-label="table of contents" className={cn(roundButton, "md:hidden")}>
                     {"\uf03a"}
                   </button>
                 }
@@ -173,7 +174,8 @@ function Navbar({ headings, path = "/" }: { headings?: Heading[]; path?: string 
             </DrawerContent>
           </Drawer>
         </div>
-        <nav className="ml-auto hidden items-baseline gap-[1.2ch] md:flex">
+        {/* the nav never wraps: short labels below 104ch, the menu button below 94ch */}
+        <nav className="ml-auto hidden items-baseline gap-[1.2ch] whitespace-nowrap @min-[94ch]:flex">
           {NAV_LINKS.map((link) => (
             <a
               key={link.label}
@@ -181,11 +183,10 @@ function Navbar({ headings, path = "/" }: { headings?: Heading[]; path?: string 
               aria-current={isActive(link.href, path) ? "page" : undefined}
               className="font-heading font-bold text-[20px] leading-none text-[var(--ascii-text)]/25 transition-colors hover:text-[var(--ascii-text)]/50 aria-[current=page]:text-[var(--ascii-text)]"
             >
-              {/* 96ch = header padding + logo + full nav; below it the nav wraps */}
               {link.short ? (
                 <>
-                  <span className="@max-[96ch]:hidden">{link.label}</span>
-                  <span className="@min-[96ch]:hidden">{link.short}</span>
+                  <span className="@max-[104ch]:hidden">{link.label}</span>
+                  <span className="@min-[104ch]:hidden">{link.short}</span>
                 </>
               ) : (
                 link.label
