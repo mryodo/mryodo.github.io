@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { FaGithubAlt, FaResearchgate } from "react-icons/fa";
 import { FaBluesky, FaGoogleScholar } from "react-icons/fa6";
 import { SiCodeberg } from "react-icons/si";
-import { GiBee } from "react-icons/gi";
+import { GiBee, GiCoffeeCup } from "react-icons/gi";
 import { cn } from "@/lib/utils";
 
 // by name: JSX passed as a prop from MDX arrives as Astro JSX, not React
@@ -13,6 +13,7 @@ const ICONS = {
   researchgate: <FaResearchgate />,
   bluesky: <FaBluesky />,
   bee: <GiBee />,
+  coffee: <GiCoffeeCup />,
 };
 
 /** A pill link like the sidebar's rows: icon, label, external-link mark.
