@@ -26,7 +26,6 @@ const NAV_LINKS = [
   { label: "papers", href: "/papers", icon: "\uf02d" },
   { label: "teach", href: "/teaching", icon: "\uf19d" },
   { label: "non-work", short: "nw", href: "/non-work", icon: "\uf1b0" },
-  { label: "bee", href: "https://bee.antsav.me", icon: "\uf188" },
 ];
 
 /* threader's round top-bar buttons, for the mobile toc / menu triggers */
@@ -89,7 +88,7 @@ function Navbar({ headings, path = "/" }: { headings?: Heading[]; path?: string 
           <span className="truncate font-heading font-bold text-[18px]">tony.savostianov</span>
         </a>
         {/* pinned where the header puts them, so they float over the page once scrolled */}
-        <div className="fixed top-[1.4lh] right-[4ch] z-40 flex shrink-0 gap-[8px] @min-[94ch]:hidden">
+        <div className="fixed top-[1.4lh] right-[4ch] z-40 flex shrink-0 gap-[8px] @min-[88ch]:hidden">
           {toc.length > 0 && (
             <Drawer
               open={tocOpen}
@@ -174,8 +173,8 @@ function Navbar({ headings, path = "/" }: { headings?: Heading[]; path?: string 
             </DrawerContent>
           </Drawer>
         </div>
-        {/* the nav never wraps: short labels below 104ch, the menu button below 94ch */}
-        <nav className="ml-auto hidden items-baseline gap-[1.2ch] whitespace-nowrap @min-[94ch]:flex">
+        {/* the nav never wraps: short labels below 96ch, the menu button below 88ch */}
+        <nav className="ml-auto hidden items-baseline gap-[1.2ch] whitespace-nowrap @min-[88ch]:flex">
           {NAV_LINKS.map((link) => (
             <a
               key={link.label}
@@ -185,8 +184,8 @@ function Navbar({ headings, path = "/" }: { headings?: Heading[]; path?: string 
             >
               {link.short ? (
                 <>
-                  <span className="@max-[104ch]:hidden">{link.label}</span>
-                  <span className="@min-[104ch]:hidden">{link.short}</span>
+                  <span className="@max-[96ch]:hidden">{link.label}</span>
+                  <span className="@min-[96ch]:hidden">{link.short}</span>
                 </>
               ) : (
                 link.label
