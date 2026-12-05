@@ -9,4 +9,4 @@
       year: "2026"
 ---
 
-Attended the <b>CCLS Symposium 2026</b> at RWTH Aachen.
+Attending the <b>CCLS Symposium 2026</b> at RWTH Aachen.
