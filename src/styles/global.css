@@ -1,15 +1,45 @@
-@import "@fontsource/maple-mono/300.css";
-@import "@fontsource/maple-mono/300-italic.css";
-@import "@fontsource/maple-mono/400.css";
-@import "@fontsource/maple-mono/600.css";
-@import "@fontsource/maple-mono/700.css";
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+@font-face {
+  font-family: "OpenMonoKinky";
+  src: url("/fonts/openmonokinky/OpenMonoKinky-Light.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "OpenMonoKinky";
+  src: url("/fonts/openmonokinky/OpenMonoKinky-LightItalic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "OpenMonoKinky";
+  src: url("/fonts/openmonokinky/OpenMonoKinky-Regular.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "OpenMonoKinky";
+  src: url("/fonts/openmonokinky/OpenMonoKinky-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "OpenMonoKinky";
+  src: url("/fonts/openmonokinky/OpenMonoKinky-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* Nerd Font icons (the Font Awesome range, from Maple Mono NF): falls in
- * behind Maple Mono, so any U+F000–F2FF glyph in text renders as an icon */
+ * behind OpenMonoKinky, so any U+F000–F2FF glyph in text renders as an icon */
 @font-face {
   font-family: "NF Icons";
   src: url("/fonts/nf-icons.woff") format("woff");
@@ -69,7 +99,7 @@
   --color-ascii-comment: var(--ascii-comment);
   --color-ascii-soft: var(--ascii-soft);
   --animate-skeleton: skeleton 2s steps(1, end) infinite;
-  
+
   --ascii-glow: var(--ascii-glow);
   --font-ascii: var(--font-ascii);
   --ring: var(--ring);
@@ -143,7 +173,7 @@
   --ascii-comment: #646567; /* RWTH black 75 */
   --ascii-surface: #ffffff; /* raised */
   --ascii-dim: #9c9e9f; /* RWTH black 50 */
-  --font-ascii: "Maple Mono", "NF Icons", ui-monospace, "SF Mono", monospace;
+  --font-ascii: "OpenMonoKinky", "NF Icons", ui-monospace, "SF Mono", monospace;
   --font-display: var(--font-ascii);
   --on-cobalt: #ffffff;
   --sunk: #cfd1d2; /* RWTH black 25 */

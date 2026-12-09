@@ -4,7 +4,7 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import tailwindcss from "@tailwindcss/vite";
-import kodaDark from './themes/koda-dark.mjs';
+import kodaDark, { rainbowDelimiters } from './themes/koda-dark.mjs';
 import { satteri } from '@astrojs/markdown-satteri';
 import callouts from './lib/callouts.mjs';
 
@@ -18,6 +18,7 @@ export default defineConfig({
     processor: satteri({ mdastPlugins: [callouts] }),
     shikiConfig: {
       theme: kodaDark,
+      transformers: [rainbowDelimiters],
     },
   },
   vite: {

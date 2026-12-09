@@ -289,3 +289,27 @@ const dark = {
 }
 
 export default dark
+
+// rainbow-delimiters.nvim as koda colours it (lua/koda/groups/rainbow-delimiters.lua):
+// Red, Yellow, Blue, Orange, Green, Violet, Cyan → const, info, success, cyan, pink, danger, emphasis.
+const RAINBOW = ['#d9ba73', '#8ebeec', '#86cd82', '#5abfb5', '#f2a4db', '#ff7676', '#ffffff']
+// Only code-ish tokens (fg / delimiter grey); strings and comments keep their brackets plain.
+const CODE = new Set(['#b0b0b0', '#777777'])
+
+export const rainbowDelimiters = {
+  name: 'rainbow-delimiters',
+  tokens(lines) {
+    let depth = 0
+    return lines.map((line) =>
+      line.flatMap((tok) => {
+        if (!CODE.has(tok.color?.toLowerCase())) return [tok]
+        return tok.content.split(/([()[\]{}])/).filter(Boolean).map((s, i, parts) => {
+          const offset = tok.offset + parts.slice(0, i).join('').length
+          if (!/^[()[\]{}]$/.test(s)) return { ...tok, content: s, offset }
+          const level = '([{'.includes(s) ? depth++ : (depth = Math.max(depth - 1, 0))
+          return { ...tok, content: s, offset, color: RAINBOW[level % RAINBOW.length] }
+        })
+      }),
+    )
+  },
+}
