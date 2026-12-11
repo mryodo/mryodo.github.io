@@ -8,7 +8,7 @@ interface Props {
   description?: string;
 }
 
-const { title, description } = Astro.props.frontmatter;
+const { title, description, noindex } = Astro.props.frontmatter;
 const headings = Astro.props.headings ?? [];
 const pageTitle = title ?? "Astro";
 const pageDescription = description;
@@ -22,6 +22,7 @@ const pageDescription = description;
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     {pageDescription && <meta name="description" content={pageDescription} />}
+    {noindex && <meta name="robots" content="noindex" />}
     <title>{pageTitle}</title>
   </head>
   <body>

@@ -4,40 +4,249 @@ description: One quick, simple puzzle for your coffee break.
 layout: ../../../layouts/MdxLayout.astro
 ---
 
+export const today = new Date().toISOString().slice(0, 10);
+
+export const puzzles = [
+  {
+    date: "2027-02-01",
+    title: <>2027 week&nbsp;4</>,
+    subtitle: "lindt affiliate link",
+    body: (
+      <>
+        <p>
+          In the common kitchen of the <code>i6</code> and <code>i16</code>{" "}
+          chairs there is always an abundance of snacks. However, at some point
+          you grow up and realize that your parents lied to you and{" "}
+          <i>it is, indeed, more fun to play with food</i>.
+        </p>
+        <p>
+          There is a chocolate bar on the kitchen table, made of{" "}
+          <span class="math">𝑛 × 𝑚</span> small segments separated by
+          indentations. Two HiWis from the two chairs play the following game:
+          taking turns, they come into the kitchen and break any of the bars
+          currently present in two (along an indentation). The first to create a{" "}
+          <span class="math">1 × 1</span> bar <b>(a)</b> wins; <b>(b)</b> loses.
+        </p>
+        <p>Who wins with optimal play?</p>
+      </>
+    ),
+    answer: <p>TMP</p>,
+  },
+  {
+    date: "2027-01-25",
+    title: <>2027 week&nbsp;3</>,
+    subtitle: "AH vi",
+    body: (
+      <>
+        <p>
+          The Hausmeister at the Informatik Centrum got tired of people
+          constantly complaining about the broken beamers and decided to prank
+          the Professor: he sawed off pieces of wood of unequal length from each
+          leg of the Professor's stool in the lecture hall.
+        </p>
+        <p>
+          Unfortunately, the Informatik Centrum is really big, and the
+          Hausmeister has lost these 4 small pieces. He remembers, however, that
+          all of them were of different lengths, but the stool still stood
+          (albeit skewed) on all four legs. Trying to fix the stool, the
+          Professor has managed to find 3 of the 4 pieces: 8, 9 and 10&nbsp;cm
+          long.
+        </p>
+        <p>What are the possible lengths of the remaining lost piece?</p>
+      </>
+    ),
+    answer: <p>TMP</p>,
+  },
+  {
+    date: "2027-01-18",
+    title: <>2027 week&nbsp;2</>,
+    subtitle: "it's a-me",
+    body: (
+      <>
+        <p>
+          One night in New York City, Robin-in-a-Hoody <i>met</i> the Sheriff of
+          Nottingham and drove away on an e-scooter with a bag full of gold
+          coins. Despite being very hungry, he did not stop at McDonald's and
+          safely reached his comrades with the bag full of gold.
+        </p>
+        <p>
+          It turns out that each gold coin is worth an integer number of silver
+          coins, but the gold coins are of different sizes (the sheriff{" "}
+          <i>really</i> did not believe in fair distribution). Robin and his
+          comrades realised that if they set aside any one gold coin from the
+          bag, they could divide the rest equally <i>in silver coins</i> (no
+          fractional silver coins allowed).
+        </p>
+        <p>
+          Prove that if you set aside one gold coin, the number of remaining
+          gold coins in the bag is divisible by the number of Robin's comrades
+          (+ Robin-in-a-Hoody himself, of course).
+        </p>
+      </>
+    ),
+    answer: <p>TMP</p>,
+  },
+  {
+    date: "2027-01-11",
+    title: <>2027 week&nbsp;1</>,
+    subtitle: "creepy Jensen",
+    body: (
+      <>
+        <p>
+          Famous journalist <i>Elizabeth Zorren</i> has joined a suspiciously
+          successful company with <span class="math">𝑁</span> employees. Very
+          soon Elizabeth found out that there is an employee (let's call her{" "}
+          <i>Alice</i>) who knows every other employee (including a lot of
+          details about their personal lives), but the other employees do not
+          actually know Alice.
+        </p>
+        <p>
+          By the <i>Very Important Rules</i> of journalism, Elizabeth can only
+          ask an employee a very simple question: “<b>Do you know X?</b>”
+        </p>
+        <ol>
+          <li>
+            Can she find Alice in fewer than <span class="math">𝑁</span>{" "}
+            questions?
+          </li>
+          <li>
+            Find the sufficient number of questions and prove that it cannot be
+            done faster.
+          </li>
+        </ol>
+        <p>
+          P.S. You have to assume that everyone is truthful (Elizabeth is deeply
+          unhappy about this assumption).
+        </p>
+      </>
+    ),
+    answer: <p>TMP</p>,
+  },
+  {
+    date: "2026-11-09",
+    title: <>2026 week&nbsp;4</>,
+    subtitle: "the snail Snail",
+    body: (
+      <>
+        <p>
+          The snail Snail moves in a straight line (but not necessarily with a
+          constant speed) on Platform&nbsp;#8 of Köln&nbsp;Hbf. Since the RE1 to
+          Aachen is at least an hour late, the unlucky passengers on the
+          platform decide to observe Snail. It turns out that the passengers are
+          easily bored: each of them observes Snail's movement for exactly
+          1&nbsp;minute, during which Snail travels exactly 1&nbsp;m.
+        </p>
+        <p>
+          What is the maximal distance Snail could have travelled, if the
+          passengers observed them for exactly 6&nbsp;minutes in total and at no
+          point during this period was Snail left unobserved?
+        </p>
+      </>
+    ),
+    answer: <p>TMP</p>,
+  },
+  {
+    date: "2026-11-02",
+    title: <>2026 week&nbsp;3</>,
+    subtitle: "hockey gardens",
+    body: (
+      <>
+        <p>
+          It is spring now, and as a reward for their Olympic medals
+          25&nbsp;hockey players received gardening plots. Each plot is a square{" "}
+          <span class="math">
+            1&nbsp;<code>icr</code> × 1&nbsp;<code>icr</code>
+          </span>{" "}
+          (
+          <span class="math">
+            1&nbsp;<code>icr</code> = 60&nbsp;m
+          </span>
+          , the length of an <i>ice hockey rink</i>, a very common measure of
+          distance), and all the plots are lumped together into a{" "}
+          <span class="math">
+            5&nbsp;<code>icr</code> × 5&nbsp;<code>icr</code>
+          </span>{" "}
+          square. Each hockey player has a <i>heated rivalry</i> with at most
+          3&nbsp;other players.
+        </p>
+        <p>
+          Prove that the plots can be assigned so that no two side-neighbours
+          are <i>heated rivals</i>.
+        </p>
+      </>
+    ),
+    answer: <p>TMP</p>,
+  },
+  {
+    date: "2026-10-26",
+    title: <>2026 week&nbsp;2</>,
+    subtitle: "the roads of Connectia",
+    body: (
+      <>
+        <p>
+          There are <span class="math">𝑁</span> cities in the magical land of
+          Connectia, and each pair of cities is connected by a direct road;
+          roads meet only in the cities (there are no intersections, roads use
+          overpasses). The evil wizard Regretum wants to make every road
+          one-way, so that once you leave any city, you can never-ever come
+          back. Prove that:
+        </p>
+        <ol>
+          <li>Regretum can actually do that;</li>
+          <li>
+            there is a city you can never leave, and a city from which you can
+            reach all <span class="math">𝑁 − 1</span> remaining ones;
+          </li>
+          <li>there is a unique path going through all the cities;</li>
+          <li>
+            Regretum has quite a lot of choices how to do it: at least{" "}
+            <span class="math">𝑁!</span>
+          </li>
+        </ol>
+      </>
+    ),
+    answer: <p>TMP</p>,
+  },
+  {
+    date: "2026-10-19",
+    title: <>2026 week&nbsp;1</>,
+    subtitle: "powers of two",
+    body: (
+      <>
+        <p>
+          Is there an integer power of <span class="math">2</span> whose digits
+          can be permuted to get another power of <span class="math">2</span>?
+        </p>
+      </>
+    ),
+    answer: <p>TMP</p>,
+  },
+].filter((p) => p.date <= today);
+
 ## The Palate Cleanser
 
-<img class="comic" src="/palate-cleanser/banner.svg" alt="Two comic starbursts, “the one…” and “the only…”, over a banner: THE PALATE CLEANSER" />
+<img
+  class="comic"
+  src="/palate-cleanser/banner.svg"
+  alt="Two comic starbursts, “the one…” and “the only…”, over a banner: THE PALATE CLEANSER"
+/>
 
-Your students again LLMed some bs? Reviewer&nbsp;#2 is *reviewertwo-ing*? Numerical results do not fit theory? Then it is time for **the one… the only… palate cleanser!**
+Your students again LLMed some bs? Reviewer&nbsp;#2 is _reviewertwo-ing_? Numerical results do not fit theory? Then it is time for **the one… the only… palate cleanser!**
 
 Solve one quick, simple puzzle during your coffee break and feel better about life! The puzzle should not be hard and can probably be done without pen and paper; it probably does not require any university math, but you are obviously welcome to use some. Good luck!
 
-{/* newest first and open; move `open` to the new card when adding a week */}
+{puzzles.map((p, i) => (
 
-<details class="puzzle" open>
-<summary>2026 week&nbsp;4 <span>· the snail Snail</span></summary>
-<p>The snail Snail moves in a straight line (but not necessarily with a constant speed) on Platform&nbsp;#8 of Köln&nbsp;Hbf. Since the RE1 to Aachen is at least an hour late, the unlucky passengers on the platform decide to observe Snail. It turns out that the passengers are easily bored: each of them observes Snail's movement for exactly 1&nbsp;minute, during which Snail travels exactly 1&nbsp;m.</p>
-<p>What is the maximal distance Snail could have travelled, if the passengers observed them for exactly 6&nbsp;minutes in total and at no point during this period was Snail left unobserved?</p>
-</details>
-
-<details class="puzzle">
-<summary>2026 week&nbsp;3 <span>· hockey gardens</span></summary>
-<p>It is spring now, and as a reward for their Olympic medals 25&nbsp;hockey players received gardening plots. Each plot is a square <span class="math">1&nbsp;<code>icr</code> × 1&nbsp;<code>icr</code></span> (<span class="math">1&nbsp;<code>icr</code> = 60&nbsp;m</span>, the length of an <i>ice hockey rink</i>, a very common measure of distance), and all the plots are lumped together into a <span class="math">5&nbsp;<code>icr</code> × 5&nbsp;<code>icr</code></span> square. Each hockey player has a <i>heated rivalry</i> with at most 3&nbsp;other players.</p>
-<p>Prove that the plots can be assigned so that no two side-neighbours are <i>heated rivals</i>.</p>
-</details>
-
-<details class="puzzle">
-<summary>2026 week&nbsp;2 <span>· the roads of Connectia</span></summary>
-<p>There are <span class="math">𝑁</span> cities in the magical land of Connectia, and each pair of cities is connected by a direct road; roads meet only in the cities (there are no intersections, roads use overpasses). The evil wizard Regretum wants to make every road one-way, so that once you leave any city, you can never-ever come back. Prove that:</p>
-<ol>
-<li>Regretum can actually do that;</li>
-<li>there is a city you can never leave, and a city from which you can reach all <span class="math">𝑁 − 1</span> remaining ones;</li>
-<li>there is a unique path going through all the cities;</li>
-<li>Regretum has quite a lot of choices how to do it: at least <span class="math">𝑁!</span></li>
-</ol>
-</details>
-
-<details class="puzzle">
-<summary>2026 week&nbsp;1 <span>· powers of two</span></summary>
-<p>Is there an integer power of <span class="math">2</span> whose digits can be permuted to get another power of <span class="math">2</span>?</p>
-</details>
+  <details class="puzzle" open={i === 0}>
+    <summary>{p.title} <span>· {p.subtitle}</span></summary>
+    {p.body}
+    {i > 0 && <>
+      <button class="answer-btn" popovertarget={`answer-${p.date}`}>answer</button>
+      <div class="answer-drawer" id={`answer-${p.date}`} popover>
+        <button class="answer-close" popovertarget={`answer-${p.date}`} popovertargetaction="hide" aria-label="close">×</button>
+        <h3>{p.title} · {p.subtitle}</h3>
+        {p.answer}
+      </div>
+    </>}
+  </details>
+))}
