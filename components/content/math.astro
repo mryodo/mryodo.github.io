@@ -1,0 +1,9 @@
+---
+// <M tex="\frac{1}{N}" />; add `display` for a centered block formula.
+// Astro, not React: puzzle bodies are shared vnodes rendered on several pages, and Astro's
+// React path mutates vnode props on first render, so the second page printed "undefined".
+import katex from "katex";
+import "katex/dist/katex.min.css";
+const { tex, display = false } = Astro.props;
+---
+<span set:html={katex.renderToString(tex, { displayMode: display, throwOnError: false })} />

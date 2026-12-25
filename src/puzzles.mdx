@@ -1,4 +1,4 @@
-import M from "../components/content/math.tsx";
+import M from "../components/content/math.astro";
 
 export const all = [
   // All puzzles. A puzzle goes live (index, own page, RSS) once its date <= build date;
@@ -182,7 +182,7 @@ are <i>heated rivals</i>.
 </p>
 </>
 ),
-answer: <p>TMP</p>,
+answer: <p>Choose an assignment with the minimal number of rivalries; assume that there are two rival neighbours A and B. Then out of 23 remaining hockey players there is at least one (C) that C does not rival neighbours of B (there are at most 11 of those) and C is not a neighbour of rivals of B (similarly, there are 11 of those). Then it is safe to swap B and C and decrease the number of rivalries, which breaks the minimaility assumption.  </p>,
 },
 {
 date: "2026-10-26",
