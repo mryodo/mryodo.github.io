@@ -211,7 +211,22 @@ Regretum has quite a lot of choices how to do it: at least{" "}
 </ol>
 </>
 ),
-answer: <p>TMP</p>,
+answer: <p>
+<ol>
+<li>
+This is simple: just number the cities and make the road move from the lower number to the higher number; 
+</li>
+<li>
+Let's assign to each city the number of cities one can reach the current city from. These numbers are unique: this numeration escalates along the path which has to span all nodes since the original graph is completely connected. Then, we have <M tex="N" /> nodes with assigned numbers from <M tex="0" /> to <M tex="N-1" />, finishing the proof.
+</li>
+<li>
+The numeration above defines the unique path.
+</li>
+<li>
+The number of numerations from (a) is trivially the number of permutations.
+</li>
+</ol>
+</p>,
 },
 {
 date: "2026-10-19",
