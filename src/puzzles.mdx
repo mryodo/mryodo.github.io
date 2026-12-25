@@ -1,8 +1,9 @@
-{/* All puzzles. A puzzle goes live (index, own page, RSS) once its date <= build date;
-    the deploy workflow rebuilds every Monday morning. Optional fields:
-    image: divider picture under the text; bsky: URL of the Bluesky post whose replies show as comments. */}
+import M from "../components/content/math.tsx";
 
 export const all = [
+  // All puzzles. A puzzle goes live (index, own page, RSS) once its date <= build date;
+  // the deploy workflow rebuilds every Monday morning. Optional fields:
+  // image: divider picture under the text; bsky: URL of the Bluesky post whose replies show as comments.
   {
     date: "2027-02-01",
     title: "2027 week\u00a04",
@@ -18,11 +19,11 @@ export const all = [
         </p>
         <p>
           There is a chocolate bar on the kitchen table, made of{" "}
-          <span class="math">𝑛 × 𝑚</span> small segments separated by
-          indentations. Two HiWis from the two chairs play the following game:
-          taking turns, they come into the kitchen and break any of the bars
-          currently present in two (along an indentation). The first to create a{" "}
-          <span class="math">1 × 1</span> bar <b>(a)</b> wins; <b>(b)</b> loses.
+          <M tex="n \times m" /> small segments separated by indentations. Two
+          HiWis from the two chairs play the following game: taking turns, they
+          come into the kitchen and break any of the bars currently present in
+          two (along an indentation). The first to create a{" "}
+          <M tex="1 \times 1" /> bar <b>(a)</b> wins; <b>(b)</b> loses.
         </p>
         <p>Who wins with optimal play?</p>
       </>
@@ -95,11 +96,10 @@ export const all = [
       <>
         <p>
           Famous journalist <i>Elizabeth Zorren</i> has joined a suspiciously
-          successful company with <span class="math">𝑁</span> employees. Very
-          soon Elizabeth found out that there is an employee (let's call her{" "}
-          <i>Alice</i>) who knows every other employee (including a lot of
-          details about their personal lives), but the other employees do not
-          actually know Alice.
+          successful company with <M tex="N" /> employees. Very soon Elizabeth
+          found out that there is an employee (let's call her <i>Alice</i>) who
+          knows every other employee (including a lot of details about their
+          personal lives), but the other employees do not actually know Alice.
         </p>
         <p>
           By the <i>Very Important Rules</i> of journalism, Elizabeth can only
@@ -107,8 +107,7 @@ export const all = [
         </p>
         <ol>
           <li>
-            Can she find Alice in fewer than <span class="math">𝑁</span>{" "}
-            questions?
+            Can she find Alice in fewer than <M tex="N" /> questions?
           </li>
           <li>
             Find the sufficient number of questions and prove that it cannot be
@@ -121,113 +120,121 @@ export const all = [
         </p>
       </>
     ),
-    answer: <p>TMP</p>,
-  },
-  {
-    date: "2026-11-09",
-    title: "2026 week\u00a04",
-    subtitle: "the snail Snail",
-    body: (
+    answer: (
       <>
-        <p>
-          The snail Snail moves in a straight line (but not necessarily with a
-          constant speed) on Platform&nbsp;#8 of Köln&nbsp;Hbf. Since the RE1 to
-          Aachen is at least an hour late, the unlucky passengers on the
-          platform decide to observe Snail. It turns out that the passengers are
-          easily bored: each of them observes Snail's movement for exactly
-          1&nbsp;minute, during which Snail travels exactly 1&nbsp;m.
-        </p>
-        <p>
-          What is the maximal distance Snail could have travelled, if the
-          passengers observed them for exactly 6&nbsp;minutes in total and at no
-          point during this period was Snail left unobserved?
-        </p>
-      </>
-    ),
-    answer: <p>TMP</p>,
-  },
-  {
-    date: "2026-11-02",
-    title: "2026 week\u00a03",
-    subtitle: "hockey gardens",
-    body: (
-      <>
-        <p>
-          It is spring now, and as a reward for their Olympic medals
-          25&nbsp;hockey players received gardening plots. Each plot is a square{" "}
-          <span class="math">
-            1&nbsp;<code>icr</code> × 1&nbsp;<code>icr</code>
-          </span>{" "}
-          (
-          <span class="math">
-            1&nbsp;<code>icr</code> = 60&nbsp;m
-          </span>
-          , the length of an <i>ice hockey rink</i>, a very common measure of
-          distance), and all the plots are lumped together into a{" "}
-          <span class="math">
-            5&nbsp;<code>icr</code> × 5&nbsp;<code>icr</code>
-          </span>{" "}
-          square. Each hockey player has a <i>heated rivalry</i> with at most
-          3&nbsp;other players.
-        </p>
-        <p>
-          Prove that the plots can be assigned so that no two side-neighbours
-          are <i>heated rivals</i>.
-        </p>
-      </>
-    ),
-    answer: <p>TMP</p>,
-  },
-  {
-    date: "2026-10-26",
-    title: "2026 week\u00a02",
-    subtitle: "the roads of Connectia",
-    body: (
-      <>
-        <p>
-          There are <span class="math">𝑁</span> cities in the magical land of
-          Connectia, and each pair of cities is connected by a direct road;
-          roads meet only in the cities (there are no intersections, roads use
-          overpasses). The evil wizard Regretum wants to make every road
-          one-way, so that once you leave any city, you can never-ever come
-          back. Prove that:
-        </p>
+        <h3>Solution</h3>
         <ol>
-          <li>Regretum can actually do that;</li>
           <li>
-            there is a city you can never leave, and a city from which you can
-            reach all <span class="math">𝑁 − 1</span> remaining ones;
+            Let's start with a simple strategy: each question "Do you know X?"
+            addressed to the person Y excludes either X or Y as Alice. Hence <M tex="N-1" /> questions would exclude enough people do find Alice.
           </li>
-          <li>there is a unique path going through all the cities;</li>
           <li>
-            Regretum has quite a lot of choices how to do it: at least{" "}
-            <span class="math">𝑁!</span>
+Now let's prove that one cannot get away with less than <M tex="N-1" /> questions. We know that each question marks either object or subject as non-Alice. Then as a result of at most <M tex="N-2" /> questions, we are left with at least <M tex="2"/> people that could be Alice; note, this is not the end and requires finesse since we also know quite a lot of extra information. This is easy to resolve: each of the "candidates" can be made into Alice by letting them know everyone else and keeping only established edges in the friendship graph. Then they are indistinguishable. 
           </li>
         </ol>
       </>
     ),
-    answer: <p>TMP</p>,
-  },
-  {
-    date: "2026-10-19",
-    title: "2026 week\u00a01",
-    subtitle: "powers of two",
-    body: (
-      <>
-        <p>
-          Is there an integer power of <span class="math">2</span> whose digits
-          can be permuted to get another power of <span class="math">2</span>?
-        </p>
-      </>
-    ),
-    answer: <p>TMP</p>,
-  },
+
+},
+{
+date: "2026-11-09",
+title: "2026 week\u00a04",
+subtitle: "the snail Snail",
+body: (
+
+<>
+<p>
+The snail Snail moves in a straight line (but not necessarily with a
+constant speed) on Platform&nbsp;#8 of Köln&nbsp;Hbf. Since the RE1 to
+Aachen is at least an hour late, the unlucky passengers on the
+platform decide to observe Snail. It turns out that the passengers are
+easily bored: each of them observes Snail's movement for exactly
+1&nbsp;minute, during which Snail travels exactly 1&nbsp;m.
+</p>
+<p>
+What is the maximal distance Snail could have travelled, if the
+passengers observed them for exactly 6&nbsp;minutes in total and at no
+point during this period was Snail left unobserved?
+</p>
+</>
+),
+answer: <p>TMP</p>,
+},
+{
+date: "2026-11-02",
+title: "2026 week\u00a03",
+subtitle: "hockey gardens",
+body: (
+<>
+<p>
+It is spring now, and as a reward for their Olympic medals
+25&nbsp;hockey players received gardening plots. Each plot is a square{" "}
+<M tex="1\,\texttt{icr} \times 1\,\texttt{icr}" /> (
+<M tex="1\,\texttt{icr} = 60\,\text{m}" />, the length of an{" "}
+<i>ice hockey rink</i>, a very common measure of distance), and all
+the plots are lumped together into a{" "}
+<M tex="5\,\texttt{icr} \times 5\,\texttt{icr}" /> square. Each hockey
+player has a <i>heated rivalry</i> with at most 3&nbsp;other players.
+</p>
+<p>
+Prove that the plots can be assigned so that no two side-neighbours
+are <i>heated rivals</i>.
+</p>
+</>
+),
+answer: <p>TMP</p>,
+},
+{
+date: "2026-10-26",
+title: "2026 week\u00a02",
+subtitle: "the roads of Connectia",
+body: (
+<>
+<p>
+There are <M tex="N" /> cities in the magical land of Connectia, and
+each pair of cities is connected by a direct road; roads meet only in
+the cities (there are no intersections, roads use overpasses). The
+evil wizard Regretum wants to make every road one-way, so that once
+you leave any city, you can never-ever come back. Prove that:
+</p>
+<ol>
+<li>Regretum can actually do that;</li>
+<li>
+there is a city you can never leave, and a city from which you can
+reach all <M tex="N - 1" /> remaining ones;
+</li>
+<li>there is a unique path going through all the cities;</li>
+<li>
+Regretum has quite a lot of choices how to do it: at least{" "}
+<M tex="N!" />
+</li>
+</ol>
+</>
+),
+answer: <p>TMP</p>,
+},
+{
+date: "2026-10-19",
+title: "2026 week\u00a01",
+subtitle: "powers of two",
+body: (
+<>
+<p>
+Is there an integer power of <M tex="2" /> whose digits can be
+permuted to get another power of <M tex="2" />?
+</p>
+</>
+),
+answer: <p>TMP</p>,
+},
 ].map((p) => {
-  const slug = p.title.replace(/\s+/g, "-"); // "2027 week 1" -> "2027-week-1"
-  return { ...p, slug, url: `/non-work/palate-cleanser/${slug}/` };
+const slug = p.title.replace(/\s+/g, "-"); // "2027 week 1" -> "2027-week-1"
+return { ...p, slug, url: `/non-work/palate-cleanser/${slug}/` };
 });
 
 export const released = () => {
   const today = new Date().toISOString().slice(0, 10);
-  return all.filter((p) => p.date <= today).sort((a, b) => b.date.localeCompare(a.date));
+  return all
+    .filter((p) => p.date <= today)
+    .sort((a, b) => b.date.localeCompare(a.date));
 };

@@ -442,12 +442,6 @@
   font-display: swap;
 }
 
-/* inline math: write variables as unicode math italics (𝑁), set in Fira Math */
-.mdx .math {
-  font-family: "Fira Math", math;
-  white-space: nowrap;
-}
-
 .mdx details.puzzle {
   margin: 0 0 1ch;
   padding: 0.5lh 2ch;
