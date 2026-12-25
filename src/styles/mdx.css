@@ -540,3 +540,69 @@
   font-size: 1.5em;
   line-height: 1;
 }
+
+.mdx img.puzzle-pic {
+  display: block;
+  max-height: 8lh;
+  max-width: 60%;
+  margin: 0.5lh auto;
+}
+
+.mdx img.puzzle-pic[src$="stool.png"],
+.mdx img.puzzle-pic[src$="chocolate.png"] {
+  max-height: 3lh;
+  image-rendering: pixelated;
+}
+
+.mdx .puzzle-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2ch;
+}
+
+.mdx .puzzle-foot .answer-btn {
+  margin-left: auto;
+}
+
+/* Bluesky replies as comments */
+.mdx .bsky-comments ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.mdx .bsky-comments ul ul {
+  padding-left: 2ch;
+  border-left: 1px solid var(--bullet);
+}
+
+.mdx .bsky-comments li {
+  margin: 0.5lh 0;
+  padding-left: 0;
+}
+
+.mdx .bsky-comments li::before {
+  content: none;
+}
+
+.mdx .bsky-comments li p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.mdx .bsky-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 1ch;
+  text-decoration: none;
+}
+
+.mdx .bsky-author img {
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+}
+
+.mdx .bsky-author span {
+  color: var(--ascii-comment);
+}

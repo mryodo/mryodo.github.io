@@ -1,0 +1,23 @@
+---
+import MdxLayout from "../../../layouts/MdxLayout.astro";
+import Puzzle from "@/components/content/puzzle.mdx";
+import { released } from "../../../puzzles.mdx";
+
+export function getStaticPaths() {
+  const all = released();
+  return all.map((p, i) => ({ params: { slug: p.slug }, props: { p, current: i === 0 } }));
+}
+
+const { p, current } = Astro.props;
+const frontmatter = {
+  title: `${p.title} · ${p.subtitle} — the palate cleanser`,
+  description: "One quick, simple puzzle for your coffee break.",
+  date: p.date,
+  bsky: p.bsky,
+};
+---
+
+<MdxLayout frontmatter={frontmatter}>
+  <p><a href="/non-work/palate-cleanser/">← the palate cleanser</a></p>
+  <Puzzle p={p} open answer={!current} />
+</MdxLayout>

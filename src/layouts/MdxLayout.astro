@@ -2,13 +2,17 @@
 import "../styles/global.css";
 import "../styles/mdx.css";
 import Layout from "../layout";
+import { BskyComments } from "@/components/content/bsky-comments";
+import { SITE, PUBLICATION, docUri } from "@/lib/atproto";
 
 interface Props {
   title?: string;
   description?: string;
 }
 
-const { title, description, noindex } = Astro.props.frontmatter;
+// frontmatter: from MDX pages, or passed explicitly by .astro pages (puzzle pages)
+const { title, description, noindex, date, bsky, image } = Astro.props.frontmatter;
+const path = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const headings = Astro.props.headings ?? [];
 const pageTitle = title ?? "Astro";
 const pageDescription = description;
@@ -24,11 +28,21 @@ const pageDescription = description;
     {pageDescription && <meta name="description" content={pageDescription} />}
     {noindex && <meta name="robots" content="noindex" />}
     <title>{pageTitle}</title>
+    <meta property="og:type" content={date ? "article" : "website"} />
+    <meta property="og:title" content={pageTitle} />
+    {pageDescription && <meta property="og:description" content={pageDescription} />}
+    <meta property="og:url" content={SITE + path} />
+    <meta property="og:image" content={SITE + (image ?? "/og.png")} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/rss+xml" title="non-work" href="/rss.xml" />
+    <link rel="site.standard.publication" href={PUBLICATION} />
+    {date && !noindex && <link rel="site.standard.document" href={docUri(new Date(date).toISOString(), path)} />}
   </head>
   <body>
     <Layout headings={headings} path={Astro.url.pathname} client:idle>
       <div class="mdx">
         <slot />
+        {bsky && <BskyComments url={bsky} client:visible />}
       </div>
     </Layout>
     <script>

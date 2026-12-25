@@ -7,6 +7,10 @@ on:
     branches: [ main ]
   # Allows you to run this workflow manually from the Actions tab on GitHub.
   workflow_dispatch:
+  # Weekly rebuild so the next palate-cleanser puzzle goes live: Monday 05:00 UTC
+  # (06:00 Berlin in winter, 07:00 in summer; GitHub cron is UTC-only and may lag a bit)
+  schedule:
+    - cron: "0 5 * * 1"
 
 # Allow this job to clone the repo and create a page deployment
 permissions:

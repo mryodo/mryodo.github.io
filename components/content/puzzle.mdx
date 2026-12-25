@@ -1,0 +1,18 @@
+{/* One palate-cleanser puzzle: index accordion + per-puzzle page. MDX (not .astro) because
+    puzzle bodies are MDX JSX, which only MDX renders. Props: p, open, answer, link. */}
+
+
+<details class="puzzle" open={props.open}>
+  <summary>{props.p.title} <span>· {props.p.subtitle}</span></summary>
+  {props.p.body}
+  {props.p.image && <img class="puzzle-pic" src={props.p.image} alt="" />}
+  {(props.link || props.answer) && <div class="puzzle-foot">
+    {props.link && <a href={props.p.url}>permalink &amp; comments</a>}
+    {props.answer && <button class="answer-btn" popovertarget={`answer-${props.p.slug}`}>answer</button>}
+  </div>}
+  {props.answer && <div class="answer-drawer" id={`answer-${props.p.slug}`} popover>
+    <button class="answer-close" popovertarget={`answer-${props.p.slug}`} popovertargetaction="hide" aria-label="close">×</button>
+    <h3>{props.p.title} · {props.p.subtitle}</h3>
+    {props.p.answer}
+  </div>}
+</details>

@@ -10,6 +10,7 @@ import callouts from './lib/callouts.mjs';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://antsav.me',
   integrations: [
     react(),
     mdx(),
