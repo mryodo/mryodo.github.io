@@ -557,6 +557,8 @@
 
 .mdx .puzzle-foot .answer-btn {
   margin-left: auto;
+  flex: none;
+  white-space: nowrap;
 }
 
 /* Bluesky replies as comments */

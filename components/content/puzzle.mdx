@@ -7,7 +7,7 @@
   {props.p.body}
   {props.p.image && <img class="puzzle-pic" src={props.p.image} alt="" />}
   {(props.link || props.answer) && <div class="puzzle-foot">
-    {props.link && <a href={props.p.url}>permalink &amp; comments</a>}
+    {props.link && <a href={props.p.url}>link &amp; comments</a>}
     {props.answer && <button class="answer-btn" popovertarget={`answer-${props.p.slug}`}>answer</button>}
   </div>}
   {props.answer && <div class="answer-drawer" id={`answer-${props.p.slug}`} popover>

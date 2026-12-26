@@ -126,125 +126,184 @@ export const all = [
         <ol>
           <li>
             Let's start with a simple strategy: each question "Do you know X?"
-            addressed to the person Y excludes either X or Y as Alice. Hence <M tex="N-1" /> questions would exclude enough people do find Alice.
+            addressed to the person Y excludes either X or Y as Alice. Hence{" "}
+            <M tex="N-1" /> questions would exclude enough people do find Alice.
           </li>
           <li>
-Now let's prove that one cannot get away with less than <M tex="N-1" /> questions. We know that each question marks either object or subject as non-Alice. Then as a result of at most <M tex="N-2" /> questions, we are left with at least <M tex="2"/> people that could be Alice; note, this is not the end and requires finesse since we also know quite a lot of extra information. This is easy to resolve: each of the "candidates" can be made into Alice by letting them know everyone else and keeping only established edges in the friendship graph. Then they are indistinguishable. 
+            Now let's prove that one cannot get away with less than{" "}
+            <M tex="N-1" /> questions. We know that each question marks either
+            object or subject as non-Alice. Then as a result of at most{" "}
+            <M tex="N-2" /> questions, we are left with at least <M tex="2" />{" "}
+            people that could be Alice; note, this is not the end and requires
+            finesse since we also know quite a lot of extra information. This is
+            easy to resolve: each of the "candidates" can be made into Alice by
+            letting them know everyone else and keeping only established edges
+            in the friendship graph. Then they are indistinguishable.
           </li>
         </ol>
       </>
     ),
-
-},
-{
-date: "2026-11-09",
-title: "2026 week\u00a04",
-subtitle: "the snail Snail",
-body: (
-
-<>
-<p>
-The snail Snail moves in a straight line (but not necessarily with a
-constant speed) on Platform&nbsp;#8 of Köln&nbsp;Hbf. Since the RE1 to
-Aachen is at least an hour late, the unlucky passengers on the
-platform decide to observe Snail. It turns out that the passengers are
-easily bored: each of them observes Snail's movement for exactly
-1&nbsp;minute, during which Snail travels exactly 1&nbsp;m.
-</p>
-<p>
-What is the maximal distance Snail could have travelled, if the
-passengers observed them for exactly 6&nbsp;minutes in total and at no
-point during this period was Snail left unobserved?
-</p>
-</>
-),
-answer: <p>TMP</p>,
-},
-{
-date: "2026-11-02",
-title: "2026 week\u00a03",
-subtitle: "hockey gardens",
-body: (
-<>
-<p>
-It is spring now, and as a reward for their Olympic medals
-25&nbsp;hockey players received gardening plots. Each plot is a square{" "}
-<M tex="1\,\texttt{icr} \times 1\,\texttt{icr}" /> (
-<M tex="1\,\texttt{icr} = 60\,\text{m}" />, the length of an{" "}
-<i>ice hockey rink</i>, a very common measure of distance), and all
-the plots are lumped together into a{" "}
-<M tex="5\,\texttt{icr} \times 5\,\texttt{icr}" /> square. Each hockey
-player has a <i>heated rivalry</i> with at most 3&nbsp;other players.
-</p>
-<p>
-Prove that the plots can be assigned so that no two side-neighbours
-are <i>heated rivals</i>.
-</p>
-</>
-),
-answer: <p>Choose an assignment with the minimal number of rivalries; assume that there are two rival neighbours A and B. Then out of 23 remaining hockey players there is at least one (C) that C does not rival neighbours of B (there are at most 11 of those) and C is not a neighbour of rivals of B (similarly, there are 11 of those). Then it is safe to swap B and C and decrease the number of rivalries, which breaks the minimaility assumption.  </p>,
-},
-{
-date: "2026-10-26",
-title: "2026 week\u00a02",
-subtitle: "the roads of Connectia",
-body: (
-<>
-<p>
-There are <M tex="N" /> cities in the magical land of Connectia, and
-each pair of cities is connected by a direct road; roads meet only in
-the cities (there are no intersections, roads use overpasses). The
-evil wizard Regretum wants to make every road one-way, so that once
-you leave any city, you can never-ever come back. Prove that:
-</p>
-<ol>
-<li>Regretum can actually do that;</li>
-<li>
-there is a city you can never leave, and a city from which you can
-reach all <M tex="N - 1" /> remaining ones;
-</li>
-<li>there is a unique path going through all the cities;</li>
-<li>
-Regretum has quite a lot of choices how to do it: at least{" "}
-<M tex="N!" />
-</li>
-</ol>
-</>
-),
-answer: <p>
-<ol>
-<li>
-This is simple: just number the cities and make the road move from the lower number to the higher number; 
-</li>
-<li>
-Let's assign to each city the number of cities one can reach the current city from. These numbers are unique: this numeration escalates along the path which has to span all nodes since the original graph is completely connected. Then, we have <M tex="N" /> nodes with assigned numbers from <M tex="0" /> to <M tex="N-1" />, finishing the proof.
-</li>
-<li>
-The numeration above defines the unique path.
-</li>
-<li>
-The number of numerations from (a) is trivially the number of permutations.
-</li>
-</ol>
-</p>,
-},
-{
-date: "2026-10-19",
-title: "2026 week\u00a01",
-subtitle: "powers of two",
-body: (
-<>
-<p>
-Is there an integer power of <M tex="2" /> whose digits can be
-permuted to get another power of <M tex="2" />?
-</p>
-</>
-),
-answer: <p>No. In fact, the numbers with permuted digits are the same modulo <M tex="9"/>; the problem now that powers of <M tex="2"/> have remainders by <M tex="9"/> with the cycle of length <M tex="6"/>. This means that one number is at least <M tex="2^6" /> larger than the other, so they cannot be permutations of one another.</p>,
-},
+  },
+  {
+    date: "2026-11-09",
+    title: "2026 week\u00a04",
+    subtitle: "the snail Snail",
+    body: (
+      <>
+        <p>
+          The snail Snail moves in a straight line (but not necessarily with a
+          constant speed) on Platform&nbsp;#8 of Köln&nbsp;Hbf. Since the RE1 to
+          Aachen is at least an hour late, the unlucky passengers on the
+          platform decide to observe Snail. It turns out that the passengers are
+          easily bored: each of them observes Snail's movement for exactly
+          1&nbsp;minute, during which Snail travels exactly 1&nbsp;m.
+        </p>
+        <p>
+          What is the maximal distance Snail could have travelled, if the
+          passengers observed them for exactly 6&nbsp;minutes in total and at no
+          point during this period was Snail left unobserved?
+        </p>
+      </>
+    ),
+    answer: (
+      <>
+        <p>
+          <b>10&nbsp;m.</b> Split the 6&nbsp;minutes into 5 blocks of
+          1.2&nbsp;minutes. In each block Snail crawls 1&nbsp;m during the first
+          0.2&nbsp;min, rests, and crawls 1&nbsp;m during the last 0.2&nbsp;min;
+          one passenger watches minutes 0–1 of the block, another 0.2–1.2. Each
+          sees exactly 1&nbsp;m, and Snail does 2&nbsp;m per block.
+        </p>
+        <p>
+          Bound: Snail's distance is at most the number <M tex="k" /> of
+          passengers; let's say that the number of passengers is minimal, so
+          that no one can be removed without leaving an observation gap. Sort
+          them by start time; then no moment is watched by three of them
+          (otherwise we can remove one of the passengers), so the odd-numbered
+          passengers watch disjoint intervals, and so do the even-numbered ones.
+          At most six disjoint 1-minute intervals fit into 6&nbsp;minutes, and
+          exactly six only as <M tex="[0,1], [1,2], \dots, [5,6]" />. Could the
+          even group have 6? No: then its first passenger would start at minute
+          0, but the first passenger overall is odd-numbered, and the second one
+          starts strictly later (otherwise one of the first two would be
+          redundant). Could the odd group have 6? Then the odd passengers alone
+          would watch the whole 6&nbsp;minutes, and the even ones would be
+          redundant. So each group has at most 5, and{" "}
+          <M tex="k \le 5 + 5 = 10" />.
+        </p>
+      </>
+    ),
+  },
+  {
+    date: "2026-11-02",
+    title: "2026 week\u00a03",
+    subtitle: "hockey gardens",
+    body: (
+      <>
+        <p>
+          It is spring now, and as a reward for their Olympic medals
+          25&nbsp;hockey players received gardening plots. Each plot is a square{" "}
+          <M tex="1\,\texttt{icr} \times 1\,\texttt{icr}" /> (
+          <M tex="1\,\texttt{icr} = 60\,\text{m}" />, the length of an{" "}
+          <i>ice hockey rink</i>, a very common measure of distance), and all
+          the plots are lumped together into a{" "}
+          <M tex="5\,\texttt{icr} \times 5\,\texttt{icr}" /> square. Each hockey
+          player has a <i>heated rivalry</i> with at most 3&nbsp;other players.
+        </p>
+        <p>
+          Prove that the plots can be assigned so that no two side-neighbours
+          are <i>heated rivals</i>.
+        </p>
+      </>
+    ),
+    answer: (
+      <p>
+        Choose an assignment with the minimal number of rivalries; assume that
+        there are two rival neighbours A and B. Then out of 23 remaining hockey
+        players there is at least one (C) that C does not rival neighbours of B
+        (there are at most 11 of those) and C is not a neighbour of rivals of B
+        (similarly, there are 11 of those). Then it is safe to swap B and C and
+        decrease the number of rivalries, which breaks the minimaility
+        assumption.{" "}
+      </p>
+    ),
+  },
+  {
+    date: "2026-10-26",
+    title: "2026 week\u00a02",
+    subtitle: "the roads of Connectia",
+    body: (
+      <>
+        <p>
+          There are <M tex="N" /> cities in the magical land of Connectia, and
+          each pair of cities is connected by a direct road; roads meet only in
+          the cities (there are no intersections, roads use overpasses). The
+          evil wizard Regretum wants to make every road one-way, so that once
+          you leave any city, you can never-ever come back. Prove that:
+        </p>
+        <ol>
+          <li>Regretum can actually do that;</li>
+          <li>
+            there is a city you can never leave, and a city from which you can
+            reach all <M tex="N - 1" /> remaining ones;
+          </li>
+          <li>there is a unique path going through all the cities;</li>
+          <li>
+            Regretum has quite a lot of choices how to do it: at least{" "}
+            <M tex="N!" />
+          </li>
+        </ol>
+      </>
+    ),
+    answer: (
+      <p>
+        <ol>
+          <li>
+            This is simple: just number the cities and make the road move from
+            the lower number to the higher number;
+          </li>
+          <li>
+            Let's assign to each city the number of cities one can reach the
+            current city from. These numbers are unique: this numeration
+            escalates along the path which has to span all nodes since the
+            original graph is completely connected. Then, we have <M tex="N" />{" "}
+            nodes with assigned numbers from <M tex="0" /> to <M tex="N-1" />,
+            finishing the proof.
+          </li>
+          <li>The numeration above defines the unique path.</li>
+          <li>
+            The number of numerations from (a) is trivially the number of
+            permutations.
+          </li>
+        </ol>
+      </p>
+    ),
+  },
+  {
+    date: "2026-10-19",
+    title: "2026 week\u00a01",
+    subtitle: "powers of two",
+    body: (
+      <>
+        <p>
+          Is there an integer power of <M tex="2" /> whose digits can be
+          permuted to get another power of <M tex="2" />?
+        </p>
+      </>
+    ),
+    answer: (
+      <p>
+        No. In fact, the numbers with permuted digits are the same modulo{" "}
+        <M tex="9" />; the problem now that powers of <M tex="2" /> have
+        remainders by <M tex="9" /> with the cycle of length <M tex="6" />. This
+        means that one number is at least <M tex="2^6" /> larger than the other,
+        so they cannot be permutations of one another.
+      </p>
+    ),
+  },
 ].map((p) => {
-const slug = p.title.replace(/\s+/g, "-"); // "2027 week 1" -> "2027-week-1"
-return { ...p, slug, url: `/non-work/palate-cleanser/${slug}/` };
+  const slug = p.title.replace(/\s+/g, "-"); // "2027 week 1" -> "2027-week-1"
+  return { ...p, slug, url: `/non-work/palate-cleanser/${slug}/` };
 });
 
 export const released = () => {
